@@ -6,34 +6,45 @@
  Author URI:   http://www.divinationkit.com
  Author Email: wyarejali@gmail.com
  Template:     Divi
- Version:      1.0
+ Version:      2.0.1
  License:      GNU General Public License v2 or later
  License URI:  http://www.gnu.org/licenses/gpl-2.0.html
+*/
 
- * Free Divi Child Theme by DiviNationKit
- *
- * New to Divi?
- * Want to learn cool tricks and features with our Divi tutorials: https://www.divinationkit.com/blog/
- *
- * Discover our premium Divi products: https://www.divinationkit.com/
- *
- */
+/* ================================
+   ROOT VARIABLES
+================================ */
 
-/* Custom CSS goes here */
+body {
+    --color-primary: #1959ff;
+    --color-secondary: rgb(25 89 255 / 10%);
+    --menu-height: 20px;
+    --container: 90%;
+}
 
-/* Custom css for custom mobile menu */
+/* ================================
+   LAYOUT
+================================ */
+@media screen and (max-width: 500px) {
+    .et_pb_row,
+    header .container {
+        width: var(--container) !important;
+    }
+
+    header .container {
+        width: var(--container) !important;
+    }
+}
+
+/* ================================
+   MOBILE MENU
+================================ */
 .et_mobile_menu {
     padding: 0;
 }
 
-#page-container .mobile_nav .dina_sub_menu {
-    display: none;
-    margin-left: 22px;
-}
-
-#page-container .mobile_nav .dina_sub_menu li {
-    list-style: none !important;
-    padding: 0;
+ul#mobile_menu1 {
+    padding: 20px 0 0 0;
 }
 
 #page-container .mobile_nav .menu-item a {
@@ -46,42 +57,57 @@
 
 #page-container .mobile_nav .menu-item-has-children > a {
     background: transparent;
+    font-weight: 600;
 }
 
+/* Sub menu */
+#page-container .mobile_nav .dina_sub_menu {
+    display: none;
+    margin-left: 22px;
+}
+
+#page-container .mobile_nav .dina_sub_menu li {
+    list-style: none !important;
+    padding: 0;
+}
+
+/* Toggler */
 #page-container .mobile_nav .mobile_menu_toggler {
     position: absolute;
-    background: rgb(54 129 196 / 15%) !important;
-    text-align: center;
-    border: none !important;
+    top: 0;
+    right: 0;
     width: 44px;
     height: 48px;
+    /* border-radius: 100%; */
     padding: 0 !important;
-    top: 0px;
-    right: 0;
+    border: none !important;
+    background: var(--color-secondary) !important;
+    text-align: center;
     opacity: 1 !important;
     z-index: 999;
 }
 
-/* Customize close toggler */
+/* Toggler icon */
 #page-container .mobile_nav .mobile_menu_toggler::after {
     position: absolute;
-    content: '\33';
     top: 8px;
     right: 7px;
+    content: '\33';
     font-family: 'ETmodules';
     font-weight: 900;
     font-size: 22px;
     line-height: 1;
-    /* background: #3373bd !important; */ /* Change toggler background color */
-    color: #3681c4 !important; /* Change toggler icon color */
+    color: var(--color-primary) !important;
     padding: 3px;
-    /* border-radius: 50px; */
+    -webkit-transform-origin: center;
     transform-origin: center;
+    -webkit-transition: all 0.4s ease !important;
     transition: all 0.4s ease !important;
 }
-/* Customize open toggler */
+
+/* Open state */
 #page-container .mobile_nav .mobile_menu_toggler.menu-open {
-    background: #3681c4 !important;
+    background: var(--color-primary) !important;
     border-bottom: 1px solid #fff !important;
 }
 
@@ -90,101 +116,42 @@
     color: #ffffff !important;
 }
 
-/* End mobile menu css */
+/* ================================
+   MAIN MENU
+================================ */
 
-html {
-    overflow-x: hidden;
-}
-
-.et-menu-nav li.mega-menu > ul > li {
-    width: 20% !important;
-}
-
-/* Main Menu */
-#menu-main-menu li.mega-menu ul.sub-menu li.parent > a {
-    position: relative;
-    font-size: 16px;
-    color: #03030f !important;
-    pointer-events: none;
-    border-bottom: 1px solid #e8e8e8 !important;
-    margin-bottom: 10px;
-}
-
+/* Sub menus */
 ul.sub-menu {
     padding: 0 !important;
 }
 
-ul.sub-menu li.parent ul li a,
 ul.sub-menu li {
+    width: 100%;
     padding: 0 !important;
-    width: 100%;
-}
-
-ul.sub-menu li.parent ul li a,
-ul.sub-menu li a {
-    position: relative;
-    transition: all 0.3s ease-in-out !important;
-    width: 100%;
-}
-
-ul.sub-menu li.parent ul li a:hover::before,
-ul.sub-menu li a:hover::before {
-    opacity: 1;
-}
-
-@media (min-width: 979px) {
-    .et-db #et-boc .et-l .et-menu-nav li.mega-menu > ul.sub-menu {
-        width: 1200px !important;
-        left: 50% !important;
-        transform: translate(-50%) !important;
-    }
-}
-
-.et_pb_menu--without-logo .et_pb_menu__menu > nav > ul > li > a {
-    line-height: 60px;
-}
-
-ul#mobile_menu1 {
-    padding: 20px 0px 0px 0px;
 }
 
 .nav ul.sub-menu li a {
     width: 100% !important;
 }
 
+nav > ul > li > a {
+    line-height: var(--menu-height);
+}
+
+ul.sub-menu li a,
+ul.sub-menu li.parent ul li a {
+    position: relative;
+    -webkit-transition: all 0.3s ease-in-out !important;
+    transition: all 0.3s ease-in-out !important;
+}
+
+/* Hover effects */
+ul.sub-menu li a:hover::before,
+ul.sub-menu li.parent ul li a:hover::before {
+    opacity: 1;
+}
+
 .nav ul li a:hover {
     opacity: 1;
-    background: #3681c4;
-}
-
-/* All row sizes are set to 90% width */
-.et_pb_row {
-    width: 90%;
-}
-
-header .container {
-    width: 90% !important;
-}
-
-/* Reverse columns on mobile */
-@media screen and (max-width: 980px) {
-    .reverse {
-        display: flex;
-        flex-direction: column-reverse;
-    }
-}
-
-/* Video overlay */
-.video-overlay::before {
-    content: '';
-    display: block;
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 1;
-}
-.video-overlay .et_pb_row {
-    z-index: 2;
+    background: var(--color-primary);
 }
